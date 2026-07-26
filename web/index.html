@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KERANDIS SA | Soluciones Industriales Premium</title>
+    <!-- Fuentes: Montserrat para cuerpo y Oswald para títulos industriales -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0b4a9c;
+            --secondary: #ed1c24;
+            --accent: #00d2ff;
+            --dark: #050505;
+            --dark-blue: #081b33;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text: #ffffff;
+            --glow: rgba(11, 74, 156, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- FONDO ANIMADO Y MAGIA --- */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, var(--dark-blue) 0%, var(--dark) 100%);
+        }
+
+        .orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -2;
+            will-change: transform;
+            opacity: 0.4;
+        }
+        .orb-1 { top: -200px; left: -200px; animation: float1 40s infinite alternate linear; }
+        .orb-2 { bottom: -200px; right: -200px; animation: float2 45s infinite alternate linear; }
+        .orb-3 { top: 20%; right: -200px; background: radial-gradient(circle, rgba(237, 28, 36, 0.2) 0%, transparent 70%); animation: float1 50s infinite alternate-reverse linear; }
+
+        @keyframes float1 {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(300px, 400px, 0); }
+        }
+        @keyframes float2 {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-300px, -400px, 0); }
+        }
+
+        .logo-flow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            z-index: -1;
+            background-image: url('../logo.png');
+            background-repeat: repeat;
+            background-size: 150px;
+            opacity: 0.03;
+            animation: flow 180s linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes flow {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-25%, -25%, 0); }
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .nav-brand { display: flex; align-items: center; gap: 15px; }
+        .nav-logo { height: 45px; filter: drop-shadow(0 0 10px var(--primary)); }
+        .nav-brand h2 { font-family: 'Oswald', sans-serif; letter-spacing: 4px; font-size: 1.7rem; color: white; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        /* --- HERO ANIMATIONS --- */
+        .hero-tag {
+            background: var(--secondary);
+            padding: 6px 20px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px var(--secondary);
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3.5rem, 12vw, 8.5rem);
+            line-height: 0.85;
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff 20%, var(--accent) 50%, #fff 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: revealTitle 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards, shineTitle 4s linear infinite;
+            will-change: transform, letter-spacing;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.8);
+            position: relative;
+            animation: pulseStroke 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes revealTitle {
+            0% { letter-spacing: -50px; filter: blur(20px); opacity: 0; transform: scale(0.7); }
+            100% { letter-spacing: -2px; filter: blur(0); opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shineTitle {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes pulseStroke {
+            0% { -webkit-text-stroke: 1px rgba(255,255,255,0.3); text-shadow: 0 0 5px rgba(255,255,255,0.1); }
+            100% { -webkit-text-stroke: 1px var(--accent); text-shadow: 0 0 30px var(--accent); }
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            max-width: 900px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 5px rgba(255,255,255,0.2); }
+            to { text-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }
+        }
+
+        .btn {
+            padding: 18px 45px;
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: black;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: inset 0 0 0 0 var(--accent);
+            transition: 0.4s;
+        }
+
+        .btn-outline:hover {
+            box-shadow: inset 0 0 20px 0 var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn:hover { transform: translateY(-5px); }
+        .btn-primary:hover { background: var(--accent); color: white; }
+        .btn-outline:hover { background: white; color: black; }
+
+        /* --- STATS BAR --- */
+        .stats-bar {
+            background: rgba(255,255,255,0.02);
+            padding: 40px 5%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item h3 { font-family: 'Oswald', sans-serif; font-size: 2.5rem; color: var(--accent); line-height: 1; }
+        .stat-item p { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; font-weight: 700; opacity: 0.5; }
+
+        /* --- SECCIONES --- */
+        .section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .content-flex {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .text-side { flex: 1; }
+        .img-side { flex: 1.2; }
+
+        .text-side h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-side p { font-size: 1.3rem; color: rgba(255,255,255,0.7); margin-bottom: 30px; }
+
+        .feature-list { list-style: none; }
+        .feature-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 1.1rem; }
+        .feature-list i { color: var(--secondary); font-size: 1.2rem; }
+
+        /* IMÁGENES PERFECTAS */
+        .img-container {
+            width: 100%;
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .img-container::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 40px;
+            z-index: -1;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+
+        /* MARCAS SCROLL MEJORADO */
+        .brands-section {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.01);
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .brands-title {
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .brands-slider {
+            display: flex;
+            width: calc(250px * 24);
+            animation: scrollBrands 40s linear infinite;
+        }
+
+        .brand-slide {
+            width: 250px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .brand-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            filter: grayscale(1) brightness(1.5);
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .brand-slide:hover img {
+            filter: grayscale(0) brightness(1);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* PRODUCT GALLERY */
+        .product-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .product-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.05);
+            border-color: var(--accent);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+        }
+
+        .product-item h4 {
+            margin-top: 15px;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-item p {
+            font-size: 0.8rem;
+            color: #888;
+            padding: 0 10px;
+        }
+
+        @keyframes scrollBrands {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 12)); }
+        }
+
+        /* CATEGORÍAS */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .cat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 60px 40px;
+            border-radius: 35px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .cat-card:hover {
+            background: rgba(11, 74, 156, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-20px);
+        }
+
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 210, 255, 0.1), transparent 50%);
+            border-radius: 35px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+        .cat-card:hover::after { opacity: 1; }
+
+        .cat-card i { font-size: 4rem; color: var(--secondary); margin-bottom: 30px; }
+        .cat-card h3 { font-family: 'Oswald', sans-serif; font-size: 2.2rem; margin-bottom: 25px; text-transform: uppercase; line-height: 1; }
+        .cat-card ul { list-style: none; font-size: 1rem; color: #888; }
+        .cat-card li { margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+        .cat-card li::before { content: '•'; color: var(--secondary); font-weight: 900; }
+
+        /* WHATSAPP */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-decoration: none;
+            z-index: 2000;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .whatsapp-btn:hover { transform: scale(1.1) rotate(10deg); }
+
+        footer {
+            padding: 120px 5% 50px;
+            background: #000;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px; max-width: 1400px; margin: auto; }
+        .footer-logo { height: 75px; margin-bottom: 30px; }
+        .footer-col h4 { font-family: 'Oswald', sans-serif; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 25px; color: var(--accent); }
+        .footer-col p { color: #666; font-size: 1rem; margin-bottom: 10px; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: 1.2s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; }
+            .nav-brand h2 { font-size: 1.4rem; letter-spacing: 2px; }
+
+            .hero { padding-top: 80px; }
+            .hero-tag { font-size: 0.7rem; letter-spacing: 3px; }
+            .hero h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+            .hero p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; width: 100%; max-width: 300px; }
+            .btn { width: 100%; text-align: center; padding: 15px; }
+
+            .stats-bar { flex-direction: column; gap: 30px; padding: 40px 10%; }
+
+            .section { padding: 80px 5%; }
+            .content-flex { flex-direction: column; text-align: center; gap: 40px; }
+            .text-side h2 { font-size: 3rem; }
+            .text-side p { font-size: 1.1rem; }
+            .feature-list li { justify-content: center; font-size: 1rem; }
+
+            .brands-title { font-size: 1.8rem; letter-spacing: 3px; }
+
+            .cat-grid { grid-template-columns: 1fr; }
+            .cat-card { padding: 40px 25px; }
+
+            footer { padding: 80px 5% 40px; }
+            .footer-grid { text-align: center; gap: 40px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.8rem; }
+            .text-side h2 { font-size: 2.5rem; }
+            .stat-item h3 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- LOADER PANTALLA COMPLETA --- -->
+    <div id="catalog-loader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark); z-index: 5000; flex-direction: column; justify-content: center; align-items: center; transition: 0.5s;">
+        <div style="position: relative; display: flex; flex-direction: column; align-items: center;">
+            <img src="../logo.png" alt="KERANDIS" style="width: 250px; filter: drop-shadow(0 0 20px var(--primary)); animation: logoPulse 2s infinite ease-in-out;">
+            <div class="loader-bar" style="width: 300px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; position: relative; overflow: hidden; margin-top: 40px;">
+                <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--accent); box-shadow: 0 0 20px var(--accent); animation: loading 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);"></div>
+            </div>
+            <p style="margin-top: 25px; font-family: 'Oswald', sans-serif; letter-spacing: 8px; color: var(--accent); text-transform: uppercase; font-size: 0.9rem; text-shadow: 0 0 10px rgba(0,210,255,0.3);">Iniciando Experiencia Industrial</p>
+        </div>
+    </div>
+
+    <style>
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--primary)); opacity: 0.8; }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 30px var(--accent)); opacity: 1; }
+        }
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+
+    <div class="bg-layer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="logo-flow"></div>
+
+    <nav id="navbar">
+        <div class="nav-brand">
+            <img src="../logo.png" alt="KERANDIS" class="nav-logo" onerror="this.style.display='none'">
+            <h2>KERANDIS</h2>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#soluciones">Soluciones</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-tag">Suministros Industriales Elite</div>
+        <h1>KERANDIS <span>SA</span></h1>
+        <p>Potenciamos el desarrollo de la industria moderna con tecnología de vanguardia y respaldo técnico global.</p>
+        <div class="hero-btns">
+            <a href="javascript:void(0)" onclick="startLoading()" class="btn btn-primary">Ver Catálogo</a>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>10+</h3>
+            <p>Años de Experiencia</p>
+        </div>
+        <div class="stat-item">
+            <h3>1000+</h3>
+            <p>Productos Premium</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Soporte Técnico</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Garantía de Calidad</p>
+        </div>
+    </div>
+
+    <section class="section reveal" id="nosotros">
+        <div class="content-flex">
+            <div class="text-side">
+                <h2>Liderazgo <br>Sin Fronteras</h2>
+                <p>En KERANDIS SA transformamos la cadena de suministros en una ventaja competitiva para su negocio. Somos el aliado estratégico de las industrias más exigentes en Costa Rica.</p>
+                <p style="font-size: 1.1rem; color: var(--accent); margin-bottom: 20px;"><i class="fas fa-location-dot"></i> Heredia, Ulloa, Pradera Silvestre</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-double"></i> Respaldo de Marcas Globales</li>
+                    <li><i class="fas fa-truck-fast"></i> Entrega Sin Costo Adicional</li>
+                    <li><i class="fas fa-check-double"></i> Agilidad en Logística Crítica</li>
+                    <li><i class="fas fa-check-double"></i> Asesoría Técnica Especializada</li>
+                    <li><i class="fas fa-check-double"></i> Soluciones a Medida</li>
+                </ul>
+            </div>
+            <div class="img-side">
+                <div class="img-container">
+                    <img src="../local.jpg" alt="Local KERANDIS SA" onerror="this.src='../Captura%20de%20pantalla%20(204).png'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="brands-section">
+        <h2 class="brands-title reveal">Nuestras Marcas</h2>
+        <div class="brands-slider">
+            <!-- Brand 1: Yale -->
+            <div class="brand-slide"><img src="../brand_yale.png" alt="Yale"></div>
+            <!-- Brand 2: 3M -->
+            <div class="brand-slide"><img src="../brand_3m.png" alt="3M"></div>
+            <!-- Brand 3: Truper -->
+            <div class="brand-slide"><img src="../brand_truper.png" alt="Truper"></div>
+            <!-- Brand 4: NTN -->
+            <div class="brand-slide"><img src="../brand_ntn.png" alt="NTN"></div>
+            <!-- Brand 5: Pennsylvania -->
+            <div class="brand-slide"><img src="../brand_pennsylvania.png" alt="Pennsylvania"></div>
+            <!-- Brand 6: Loctite -->
+            <div class="brand-slide"><img src="../brand_loctite.png" alt="Loctite"></div>
+            <!-- Brand 7: Cyclo -->
+            <div class="brand-slide"><img src="../brand_cyclo.png" alt="Cyclo"></div>
+            <!-- Brand 8: Total -->
+            <div class="brand-slide"><img src="../brand_total.png" alt="Total"></div>
+            <!-- Brand 9: Force -->
+            <div class="brand-slide"><img src="../brand_force.png" alt="Force"></div>
+            <!-- Brand 10: Hyundai -->
+            <div class="brand-slide"><img src="../brand_hyundai.png" alt="Hyundai"></div>
+            <!-- Brand 11: Rhodius -->
+            <div class="brand-slide"><img src="../brand_rhodius.png" alt="Rhodius"></div>
+            <!-- Brand 12: Sata -->
+            <div class="brand-slide"><img src="../brand_sata.png" alt="Sata"></div>
+
+            <!-- Duplicados para el loop infinito -->
+            <div class="brand-slide"><img src="../brand_yale.png" alt="Yale"></div>
+            <div class="brand-slide"><img src="../brand_3m.png" alt="3M"></div>
+            <div class="brand-slide"><img src="../brand_truper.png" alt="Truper"></div>
+            <div class="brand-slide"><img src="../brand_ntn.png" alt="NTN"></div>
+            <div class="brand-slide"><img src="../brand_pennsylvania.png" alt="Pennsylvania"></div>
+            <div class="brand-slide"><img src="../brand_loctite.png" alt="Loctite"></div>
+            <div class="brand-slide"><img src="../brand_cyclo.png" alt="Cyclo"></div>
+            <div class="brand-slide"><img src="../brand_total.png" alt="Total"></div>
+            <div class="brand-slide"><img src="../brand_force.png" alt="Force"></div>
+            <div class="brand-slide"><img src="../brand_hyundai.png" alt="Hyundai"></div>
+            <div class="brand-slide"><img src="../brand_rhodius.png" alt="Rhodius"></div>
+            <div class="brand-slide"><img src="../brand_sata.png" alt="Sata"></div>
+        </div>
+    </div>
+
+    <section class="section" id="productos">
+        <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+            <h2 style="font-family: 'Oswald', sans-serif; font-size: 3rem; text-transform: uppercase;">Productos Destacados</h2>
+            <p style="color: #666; font-size: 1.2rem;">Calidad profesional en cada suministro</p>
+        </div>
+
+        <div class="product-gallery">
+            <div class="product-item reveal">
+                <img src="../prod_tornillos.jpg" alt="Tornillería">
+            </div>
+            <div class="product-item reveal">
+                <img src="../prod_3m.jpg" alt="3M">
+            </div>
+            <div class="product-item reveal">
+                <img src="../prod_lanco.jpg" alt="Lanco">
+            </div>
+            <div class="product-item reveal">
+                <img src="../prod_spray1.jpg" alt="Handyman Spray">
+            </div>
+            <div class="product-item reveal">
+                <img src="../prod_brocha.jpg" alt="Brochas">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="soluciones">
+        <div style="text-align: center; margin-bottom: 80px;" class="reveal">
+            <h2 style="font-family: 'Oswald', sans-serif; font-size: 5rem; text-transform: uppercase; line-height: 0.9; margin-bottom: 20px;">Catálogo <br>Industrial</h2>
+            <p style="color: #666; font-size: 1.8rem; font-weight: 300;">Ingeniería aplicada a cada suministro</p>
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card reveal">
+                <i class="fas fa-screwdriver-wrench"></i>
+                <h3>Ferretería</h3>
+                <p style="color: #666; margin-bottom: 20px;">Suministros básicos y especializados para mantenimiento continuo.</p>
+                <ul>
+                    <li>Tornillería Grado 5 y 8</li>
+                    <li>Selladores y Adhesivos</li>
+                    <li>Herramientas de Torque</li>
+                    <li>Componentes Eléctricos NEMA</li>
+                </ul>
+            </div>
+            <div class="cat-card reveal">
+                <i class="fas fa-microchip"></i>
+                <h3>Industria</h3>
+                <p style="color: #666; margin-bottom: 20px;">Tecnología aplicada a procesos de manufactura y producción.</p>
+                <ul>
+                    <li>Discos de Alto Rendimiento</li>
+                    <li>Consumibles de Soldadura</li>
+                    <li>Rodamientos y Chumaceras</li>
+                    <li>Protección Personal Certificada</li>
+                </ul>
+            </div>
+            <div class="cat-card reveal">
+                <i class="fas fa-truck-monster"></i>
+                <h3>Automotriz</h3>
+                <ul>
+                    <li>Aceites Sintéticos de Larga Vida</li>
+                    <li>Sistemas de Enfriamiento</li>
+                    <li>Componentes de Suspensión</li>
+                    <li>Tratamiento de Motores</li>
+                </ul>
+            </div>
+            <div class="cat-card reveal">
+                <i class="fas fa-flask-vial"></i>
+                <h3>Limpieza</h3>
+                <p style="color: #666; margin-bottom: 20px;">Gestión de higiene y desinfección en entornos corporativos.</p>
+                <ul>
+                    <li>Desengrasantes Biodegradables</li>
+                    <li>Químicos de Grado Hospitalario</li>
+                    <li>Equipos de Limpieza Pro</li>
+                    <li>Insumos Sanitarios Masivos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="img-container reveal" style="margin-top: 120px; max-width: 1100px; margin-left: auto; margin-right: auto;">
+            <img src="../Captura%20de%20pantalla%20(205).png" alt="Brochure Detalle">
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col reveal">
+                <img src="../logo.png" alt="KERANDIS LOGO" class="footer-logo" onerror="this.style.display='none'">
+                <p>Somos una ferretería, pero también damos soluciones en suministros industriales con cobertura nacional y respaldo de las mejores marcas.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-location-dot" style="margin-right: 10px;"></i> Heredia, Ulloa, Pradera Silvestre</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 8502 3111 / 2101 3188</p>
+                <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> ventas1@kerandis.com</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Horario</h4>
+                <p>Lunes a Sábado: 7:00 AM - 5:30 PM</p>
+                <p>Atención prioritaria 24/7 vía WhatsApp.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">&copy; 2024 KERANDIS SA. Todos los derechos reservados. Diseño y Desarrollo de Alta Ingeniería.</p>
+            <p style="color: #444; font-size: 0.8rem;">&copy; 2026 Vibe. Todos los derechos reservados. Diseñado y desarrollado por Vibe | Soluciones digitales para empresas.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/50685023111" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const startLoading = () => {
+            const loader = document.getElementById('catalog-loader');
+            loader.style.display = 'flex';
+
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    loader.style.opacity = '1';
+                    document.getElementById('soluciones').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            }, 2500); // 2.5 segundos de carga mágica
+        };
+
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const revealTop = el.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.padding = '12px 5%';
+                nav.style.background = 'rgba(0,0,0,0.95)';
+            } else {
+                nav.style.padding = '20px 5%';
+                nav.style.background = 'rgba(0,0,0,0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
